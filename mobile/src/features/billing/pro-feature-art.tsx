@@ -30,7 +30,7 @@ function Label({
   color?: string;
 }) {
   return (
-    <SvgText x={x} y={y} fill={color} fontSize={size} fontFamily="Poppins_500Medium">
+    <SvgText x={x} y={y} fill={color} fontSize={size} fontFamily="GoogleSans_500Medium">
       {children}
     </SvgText>
   );

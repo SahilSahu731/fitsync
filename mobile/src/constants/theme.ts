@@ -29,7 +29,7 @@ export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 export const Fonts = Platform.select({
   ios: {
     /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: "Poppins_400Regular",
+    sans: "GoogleSans_400Regular",
     /** iOS `UIFontDescriptorSystemDesignSerif` */
     serif: "ui-serif",
     /** iOS `UIFontDescriptorSystemDesignRounded` */
@@ -38,7 +38,7 @@ export const Fonts = Platform.select({
     mono: "ui-monospace",
   },
   default: {
-    sans: "Poppins_400Regular",
+    sans: "GoogleSans_400Regular",
     serif: "serif",
     rounded: "normal",
     mono: "monospace",
@@ -64,12 +64,49 @@ export const Spacing = {
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
 export const MaxContentWidth = 800;
 
+/**
+ * FitSync "bold athletic" palette. Pure black keeps OLED screens cheap to
+ * light; lime is the single energy colour, used for action and progress.
+ */
 export const C = {
   bg: "#000000",
-  panel: "#111111",
-  elevated: "#1C1C1C",
-  border: "#2A2A2A",
+  panel: "#111311",
+  elevated: "#1B1E1B",
+  border: "#2A2E29",
   brand: "#C5F460",
+  /** Darker lime for gradients and pressed states. */
+  brandDeep: "#8CC32E",
+  /** Text that sits on a lime surface. */
+  brandInk: "#0B1400",
   ink: "#FFFFFF",
   muted: "#A3A3A3",
+  subtle: "#6E736C",
+  amber: "#FFC83D",
+  teal: "#5EEAD4",
+  violet: "#8C9BFF",
+  coral: "#FF7A59",
+  danger: "#FF5A5F",
+} as const;
+
+/**
+ * Font families. Google Sans carries the interface; Barlow Condensed is the
+ * athletic display face for headlines, big numbers and labels.
+ */
+export const F = {
+  regular: "GoogleSans_400Regular",
+  medium: "GoogleSans_500Medium",
+  semibold: "GoogleSans_600SemiBold",
+  bold: "GoogleSans_700Bold",
+  display: "BarlowCondensed_700Bold",
+  displayHeavy: "BarlowCondensed_800ExtraBold",
+  displayItalic: "BarlowCondensed_800ExtraBold_Italic",
+  displayBlack: "BarlowCondensed_900Black_Italic",
+} as const;
+
+/** Shared motion timings so every screen moves with the same rhythm. */
+export const Motion = {
+  quick: 160,
+  base: 280,
+  slow: 520,
+  stagger: 60,
 } as const;

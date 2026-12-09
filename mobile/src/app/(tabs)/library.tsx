@@ -170,7 +170,7 @@ export default function ExploreHomeScreen() {
             autoCorrect={false}
             placeholder="What would you like to explore?"
             placeholderTextColor={C.muted}
-            className="font-poppins-regular ml-3 h-full flex-1 text-ink"
+            className="font-sans ml-3 h-full flex-1 text-ink"
             accessibilityLabel="Search Explore"
           />
 

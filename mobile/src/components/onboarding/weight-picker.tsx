@@ -289,7 +289,7 @@ export function WeightPicker({ value, onChange, unit, min, max }: Props) {
               returnKeyType="done"
               selectTextOnFocus
               maxLength={6}
-              className="min-w-[106px] p-0 text-center font-poppins-semibold text-[60px] leading-[72px] text-white"
+              className="min-w-[106px] p-0 text-center font-display-black text-[76px] leading-[80px] text-white"
             />
             <Txt weight="medium" className="pb-2.5 text-lg text-ink">
               {unit}

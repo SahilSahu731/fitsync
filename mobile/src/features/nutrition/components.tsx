@@ -45,7 +45,7 @@ export function FoodField({
           placeholderTextColor="#5D5D5D"
           selectionColor="#FFFFFF"
           underlineColorAndroid="transparent"
-          className={`min-w-0 flex-1 py-4 font-poppins-medium text-base text-white ${multiline ? "min-h-24" : "min-h-14"}`}
+          className={`min-w-0 flex-1 py-4 font-sans-medium text-base text-white ${multiline ? "min-h-24" : "min-h-14"}`}
         />
         {unit && <Txt className="text-xs text-muted">{unit}</Txt>}
       </View>

@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 
 import {
   ActivityIndicator,
-  FlatList,
   Modal,
   Pressable,
   ScrollView,
@@ -12,6 +11,7 @@ import {
 } from "react-native";
 
 import { Image } from "expo-image";
+import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -200,15 +200,17 @@ function LevelBars({ difficulty }: { difficulty: string }) {
   );
 }
 
-function ExerciseCard({
+// Memoised so recycled cells re-render only when their exercise changes.
+const ExerciseCard = React.memo(function ExerciseCard({
   exercise,
   width,
-  onPress,
+  onOpen,
 }: {
   exercise: Exercise;
   width: number;
-  onPress: () => void;
+  onOpen: (id: string) => void;
 }) {
+  const onPress = () => onOpen(exercise.id);
   const image = exercise.media.find((media) => media.kind === "image");
 
   const muscles = exercise.primaryMuscles.map(pretty).join(", ") || exercise.regionLabel;
@@ -236,6 +238,8 @@ function ExerciseCard({
             }}
             contentFit="cover"
             transition={200}
+            recyclingKey={exercise.id}
+            cachePolicy="memory-disk"
           />
         ) : (
           <MaterialCommunityIcons name="dumbbell" size={38} color={C.ink} />
@@ -275,7 +279,7 @@ function ExerciseCard({
       </View>
     </Pressable>
   );
-}
+});
 
 export default function LibraryScreen() {
   const { user } = useSession();
@@ -314,7 +318,11 @@ function OwnedLibraryScreen({ ownerId }: { ownerId: string }) {
   const loadedPage = useRef(0);
   const lastQuery = useRef("");
 
-  const list = useRef<FlatList<Exercise>>(null);
+  const list = useRef<FlashListRef<Exercise>>(null);
+  const openExercise = useCallback(
+    (id: string) => router.push({ pathname: "/exercise/[id]", params: { id } }),
+    [router],
+  );
 
   const [hasMore, setHasMore] = useState(false);
 
@@ -576,9 +584,9 @@ function OwnedLibraryScreen({ ownerId }: { ownerId: string }) {
             placeholderTextColor={C.muted}
             returnKeyType="search"
             autoCorrect={false}
-            className="font-poppins-regular ml-3 h-14 flex-1 text-lg text-white"
+            className="font-sans ml-3 h-14 flex-1 text-lg text-white"
             style={{
-              fontFamily: "Poppins_400Regular",
+              fontFamily: "GoogleSans_400Regular",
             }}
           />
 
@@ -719,16 +727,12 @@ function OwnedLibraryScreen({ ownerId }: { ownerId: string }) {
 
   return (
     <View className="mb-10 flex-1 bg-bg">
-      <FlatList
+      <FlashList
         ref={list}
         data={items}
         keyExtractor={(item) => item.id}
         numColumns={2}
         showsVerticalScrollIndicator={false}
-        columnWrapperStyle={{
-          paddingHorizontal: SIDE,
-          gap: GAP,
-        }}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
         ListHeaderComponent={header}
@@ -738,19 +742,17 @@ function OwnedLibraryScreen({ ownerId }: { ownerId: string }) {
         refreshing={loading && page === 1 && items.length > 0}
         onRefresh={() => clearPickerCache()}
         onEndReachedThreshold={0.1}
-        renderItem={({ item }) => (
-          <ExerciseCard
-            exercise={item}
-            width={cardWidth}
-            onPress={() =>
-              router.push({
-                pathname: "/exercise/[id]",
-                params: {
-                  id: item.id,
-                },
-              })
-            }
-          />
+        renderItem={({ item, index }) => (
+          // FlashList has no column wrapper, so each cell pads toward the gutter.
+          <View
+            style={{
+              alignItems: index % 2 ? "flex-start" : "flex-end",
+              paddingLeft: index % 2 ? GAP / 2 : SIDE,
+              paddingRight: index % 2 ? SIDE : GAP / 2,
+            }}
+          >
+            <ExerciseCard exercise={item} width={cardWidth} onOpen={openExercise} />
+          </View>
         )}
       />
 

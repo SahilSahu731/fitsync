@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from "react";
 
 import {
   ActivityIndicator,
-  FlatList,
   Modal,
   Pressable,
   ScrollView,
@@ -10,6 +9,7 @@ import {
   View,
   useWindowDimensions,
 } from "react-native";
+import { FlashList, useRecyclingState } from "@shopify/flash-list";
 
 import { Image } from "expo-image";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -231,7 +231,8 @@ function BrowseCard({
   width: number;
   onPress: () => void;
 }) {
-  const [imageFailed, setImageFailed] = useState(false);
+  // Cells are recycled, so the failure flag resets whenever the card changes.
+  const [imageFailed, setImageFailed] = useRecyclingState(false, [card.id]);
 
   const showImage = Boolean(card.imageUrl) && !imageFailed;
 
@@ -252,6 +253,8 @@ function BrowseCard({
             source={{ uri: card.imageUrl! }}
             contentFit="cover"
             transition={180}
+            recyclingKey={card.id}
+            cachePolicy="memory-disk"
             onError={() => setImageFailed(true)}
             style={{ width: "100%", height: "100%" }}
           />
@@ -639,7 +642,7 @@ export default function ExploreBrowseScreen() {
 
   return (
     <View className="flex-1 bg-bg">
-      <FlatList
+      <FlashList
         data={items}
         keyExtractor={(item) => item.id}
         numColumns={2}
@@ -650,12 +653,18 @@ export default function ExploreBrowseScreen() {
           paddingHorizontal: SIDE,
           paddingBottom: 60,
         }}
-        columnWrapperStyle={{ gap: GAP }}
         ListHeaderComponent={header}
         ListEmptyComponent={empty}
         ListFooterComponent={footer}
-        renderItem={({ item }) => (
-          <BrowseCard card={item} width={cardWidth} onPress={() => openExploreCard(router, item)} />
+        renderItem={({ item, index }) => (
+          // Cards hug their column's outer edge, leaving the gap between them.
+          <View style={{ alignItems: index % 2 ? "flex-end" : "flex-start" }}>
+            <BrowseCard
+              card={item}
+              width={cardWidth}
+              onPress={() => openExploreCard(router, item)}
+            />
+          </View>
         )}
       />
 

@@ -155,7 +155,7 @@ export function AnimatedTabButton({
             accessible={false}
             numberOfLines={1}
             maxFontSizeMultiplier={1.2}
-            className="font-poppins-medium text-xs leading-5"
+            className="font-sans-medium text-xs leading-5"
             onLayout={(event) => {
               const width = Math.ceil(event.nativeEvent.layout.width);
               if (width > 0 && Math.abs((labelWidths.get()[index] ?? 0) - width) > 0.5) {
@@ -190,7 +190,7 @@ export function AnimatedTabButton({
             adjustsFontSizeToFit
             minimumFontScale={0.85}
             maxFontSizeMultiplier={1.2}
-            className="absolute left-0 text-left font-poppins-medium text-xs leading-5"
+            className="absolute left-0 text-left font-sans-medium text-xs leading-5"
             style={[textWidth, { color: ICON_ACTIVE }]}
           >
             {label}

@@ -1,29 +1,19 @@
 import React, { useRef, useState } from "react";
 import { ScrollView, View } from "react-native";
-import Animated, { FadeIn, ReduceMotion } from "react-native-reanimated";
+import Animated, { FadeIn, FadeInDown, ReduceMotion } from "react-native-reanimated";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Txt } from "@/src/components/ui";
+import { Eyebrow, GlowOrb, ProgressRing, PulseGlow, StatBlock } from "@/src/components/athletic";
 import { useSession } from "@/src/context/session";
-import { CompletionIllustration } from "./completion-illustration";
 import { SlideToEnter } from "./slide-to-enter";
 import { armOnboardingWelcome } from "./welcome-state";
 import type { Draft } from "./config";
 
-// One plain fade for the whole screen. No scale, no spring, no stagger.
-const entrance = FadeIn.duration(350).reduceMotion(ReduceMotion.System);
-
-function Stat({ value, unit, label }: { value: number; unit: string; label: string }) {
-  return (
-    <View className="flex-1 items-center py-4">
-      <Txt weight="semibold" className="text-2xl tracking-[-0.5px]">
-        {value}
-        <Txt className="text-sm text-muted"> {unit}</Txt>
-      </Txt>
-      <Txt className="mt-1 text-xs text-muted">{label}</Txt>
-    </View>
-  );
-}
+const C_BRAND = "#C5F460";
+const C_BRAND_INK = "#0B1400";
+const rise = (delay: number) =>
+  FadeInDown.duration(520).delay(delay).springify().damping(18).reduceMotion(ReduceMotion.System);
 
 export function CompletionScreen({ draft, onContinue }: { draft: Draft; onContinue: () => void }) {
   const { user } = useSession();
@@ -42,45 +32,58 @@ export function CompletionScreen({ draft, onContinue }: { draft: Draft; onContin
   const weeklyMinutes = draft.trainingDays * draft.minutesPerWorkout;
 
   return (
-    <SafeAreaView edges={["top", "bottom"]} className="flex-1 bg-bg">
+    <SafeAreaView edges={["bottom"]} className="flex-1 bg-bg">
+      <PulseGlow size={520} opacity={0.2} style={{ alignSelf: "center", top: -60 }} />
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerClassName="grow items-center justify-center px-6 pb-10 pt-6"
+        contentContainerClassName="grow justify-center px-6 pb-8 pt-6"
       >
-        <Animated.View entering={entrance} className="w-full max-w-[380px] items-center">
+        <Animated.View
+          entering={FadeIn.duration(350).reduceMotion(ReduceMotion.System)}
+          className="w-full max-w-[400px] self-center"
+        >
           <View
-            className="w-full max-w-[270px]"
+            className="items-center"
             importantForAccessibility="no-hide-descendants"
             accessibilityElementsHidden
           >
-            <CompletionIllustration trainingDays={draft.trainingDays} />
+            <ProgressRing progress={1} size={168} stroke={12} delay={150}>
+              <View className="h-20 w-20 items-center justify-center rounded-full bg-brand">
+                <MaterialCommunityIcons name="lightning-bolt" size={42} color={C_BRAND_INK} />
+              </View>
+            </ProgressRing>
           </View>
 
-          <View className="mt-6 flex-row items-center gap-1.5">
-            <MaterialCommunityIcons name="check-circle-outline" size={16} color="#FFFFFF" />
-            <Txt weight="medium" className="text-sm">
-              Setup complete
+          <Animated.View entering={rise(250)} className="mt-8">
+            <Eyebrow>Setup complete · Week 1 starts now</Eyebrow>
+            <Txt
+              accessibilityRole="header"
+              className="mt-2 font-display-black text-[68px] uppercase leading-[64px] text-ink"
+            >
+              You’re in.
             </Txt>
-          </View>
+            <Txt
+              style={{ color: C_BRAND }}
+              className="font-display-black text-[40px] uppercase leading-[42px]"
+            >
+              Plan ready.
+            </Txt>
+            <Txt className="mt-3 text-sm leading-6 text-muted">
+              Small sessions, done consistently, add up. Show up and we’ll track the rest.
+            </Txt>
+          </Animated.View>
 
-          <Txt
-            accessibilityRole="header"
-            weight="semibold"
-            className="mt-3 text-center text-[34px] leading-[40px] tracking-[-1.2px]"
+          <Animated.View
+            entering={rise(400)}
+            className="mt-7 flex-row justify-between overflow-hidden rounded-[24px] border border-white/10 bg-panel px-5 py-5"
           >
-            Your plan is ready.
-          </Txt>
-          <Txt className="mt-2 text-center text-sm leading-6 text-muted">
-            Small sessions, done consistently, add up.
-          </Txt>
+            <GlowOrb size={220} opacity={0.14} style={{ left: -80, bottom: -120 }} />
+            <StatBlock value={draft.trainingDays} label="Days / week" delay={500} accent />
+            <StatBlock value={draft.minutesPerWorkout} unit="min" label="Per session" delay={600} />
+            <StatBlock value={weeklyMinutes} unit="min" label="Per week" delay={700} />
+          </Animated.View>
 
-          <View className="mt-7 w-full flex-row items-center rounded-2xl border border-white/10">
-            <Stat value={draft.minutesPerWorkout} unit="min" label="Per session" />
-            <View className="h-9 w-px bg-white/10" />
-            <Stat value={weeklyMinutes} unit="min" label="Per week" />
-          </View>
-
-          <View className="mt-8 w-full">
+          <Animated.View entering={rise(550)} className="mt-8 w-full">
             <SlideToEnter
               label="Slide to enter FitSync"
               busyLabel="Opening FitSync…"
@@ -88,7 +91,7 @@ export function CompletionScreen({ draft, onContinue }: { draft: Draft; onContin
               onComplete={() => void enter()}
             />
             <Txt className="mt-3 text-center text-xs text-muted">or tap the bar</Txt>
-          </View>
+          </Animated.View>
         </Animated.View>
       </ScrollView>
     </SafeAreaView>

@@ -436,7 +436,7 @@ export function MetricEditor({
               placeholder="Find a metric…"
               placeholderTextColor={C.muted}
               autoCorrect={false}
-              className="min-h-14 flex-1 font-poppins-regular text-sm text-ink"
+              className="min-h-14 flex-1 font-sans text-sm text-ink"
               style={{ paddingVertical: 14, lineHeight: 22 }}
             />
           </View>
@@ -653,7 +653,7 @@ export function MetricEditor({
                 placeholder="YYYY-MM-DD"
                 placeholderTextColor={C.muted}
                 maxLength={10}
-                className="min-h-14 flex-1 font-poppins-regular text-sm text-ink"
+                className="min-h-14 flex-1 font-sans text-sm text-ink"
                 style={{ paddingVertical: 14, lineHeight: 22 }}
               />
               <Pressable
@@ -784,7 +784,7 @@ export function MetricEditor({
                     placeholder="—"
                     placeholderTextColor={`${accent}50`}
                     selectionColor={accent}
-                    className="min-h-[100px] flex-1 font-poppins-medium text-[48px] text-ink"
+                    className="min-h-[100px] flex-1 font-sans-medium text-[48px] text-ink"
                     style={{ paddingVertical: 12, lineHeight: 64, textAlignVertical: "center" }}
                   />
                   <Txt className="text-lg text-muted">{displayUnit}</Txt>
@@ -851,7 +851,7 @@ export function MetricEditor({
               placeholder="Anything you’d like to remember?"
               placeholderTextColor={C.muted}
               textAlignVertical="top"
-              className="min-h-[112px] rounded-2xl bg-elevated px-4 py-3 font-poppins-regular text-sm leading-6 text-ink"
+              className="min-h-[112px] rounded-2xl bg-elevated px-4 py-3 font-sans text-sm leading-6 text-ink"
             />
           )}
         </>

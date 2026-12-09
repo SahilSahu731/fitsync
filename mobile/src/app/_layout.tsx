@@ -26,11 +26,14 @@ import { CompanionNativeBridge } from "@/src/features/companion/native-bridge";
 import { FoodReminderBridge } from "@/src/features/nutrition/reminder-bridge";
 
 import { useFonts } from "expo-font";
-import { Poppins_400Regular } from "@expo-google-fonts/poppins/400Regular";
-import { Poppins_500Medium } from "@expo-google-fonts/poppins/500Medium";
-import { Poppins_600SemiBold } from "@expo-google-fonts/poppins/600SemiBold";
-import { Poppins_700Bold } from "@expo-google-fonts/poppins/700Bold";
-import { Poppins_800ExtraBold } from "@expo-google-fonts/poppins/800ExtraBold";
+import { GoogleSans_400Regular } from "@expo-google-fonts/google-sans/400Regular";
+import { GoogleSans_500Medium } from "@expo-google-fonts/google-sans/500Medium";
+import { GoogleSans_600SemiBold } from "@expo-google-fonts/google-sans/600SemiBold";
+import { GoogleSans_700Bold } from "@expo-google-fonts/google-sans/700Bold";
+import { BarlowCondensed_700Bold } from "@expo-google-fonts/barlow-condensed/700Bold";
+import { BarlowCondensed_800ExtraBold } from "@expo-google-fonts/barlow-condensed/800ExtraBold";
+import { BarlowCondensed_800ExtraBold_Italic } from "@expo-google-fonts/barlow-condensed/800ExtraBold_Italic";
+import { BarlowCondensed_900Black_Italic } from "@expo-google-fonts/barlow-condensed/900Black_Italic";
 
 import { SessionProvider, useSession } from "@/src/context/session";
 
@@ -56,11 +59,14 @@ function Navigator() {
   const { ready } = useSession();
 
   const [fontsReady, fontError] = useFonts({
-    Poppins_400Regular,
-    Poppins_500Medium,
-    Poppins_600SemiBold,
-    Poppins_700Bold,
-    Poppins_800ExtraBold,
+    GoogleSans_400Regular,
+    GoogleSans_500Medium,
+    GoogleSans_600SemiBold,
+    GoogleSans_700Bold,
+    BarlowCondensed_700Bold,
+    BarlowCondensed_800ExtraBold,
+    BarlowCondensed_800ExtraBold_Italic,
+    BarlowCondensed_900Black_Italic,
   });
 
   const [showReveal, setShowReveal] = useState(true);

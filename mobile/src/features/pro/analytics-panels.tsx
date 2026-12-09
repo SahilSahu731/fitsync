@@ -431,7 +431,7 @@ function RecordsPanel({ data, unit }: { data: ProAnalytics; unit: "kg" | "lb" })
           maxLength={120}
           placeholder="Find an exercise…"
           placeholderTextColor={PRO.muted}
-          className="mt-5 min-h-14 rounded-2xl bg-white/5 px-4 font-poppins-regular text-sm text-ink"
+          className="mt-5 min-h-14 rounded-2xl bg-white/5 px-4 font-sans text-sm text-ink"
         />
         <ScrollView horizontal showsHorizontalScrollIndicator={false} className="mt-4">
           <View className="flex-row gap-2">
@@ -620,7 +620,7 @@ function MeasurementsPanel({
           maxLength={120}
           placeholder="Weight, waist, sleep, steps…"
           placeholderTextColor={PRO.muted}
-          className="mt-5 min-h-14 rounded-2xl bg-white/5 px-4 font-poppins-regular text-sm text-ink"
+          className="mt-5 min-h-14 rounded-2xl bg-white/5 px-4 font-sans text-sm text-ink"
         />
       </GlassCard>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} className="my-5">

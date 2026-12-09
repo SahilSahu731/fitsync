@@ -9,16 +9,24 @@ type TxtProps = TextProps & {
   className?: string;
 };
 const fonts = {
-  regular: "font-poppins-regular",
-  medium: "font-poppins-medium",
-  semibold: "font-poppins-semibold",
-  bold: "font-poppins-bold",
-  extra: "font-poppins-extra",
+  regular: "font-sans",
+  medium: "font-sans-medium",
+  semibold: "font-sans-semibold",
+  bold: "font-sans-bold",
+  extra: "font-sans-bold",
 };
 export function Txt({ weight = "regular", className = "", ...props }: TxtProps) {
-  const hasColor = /\btext-(?:ink|bg|brand|muted|white|black|\[#)/.test(className);
+  const hasColor =
+    /\btext-(?:ink|bg|brand|muted|subtle|amber|teal|violet|coral|danger|white|black|\[#)/.test(
+      className,
+    );
+  // A display face passed in className replaces the body weight instead of competing with it.
+  const hasFont = /\bfont-(?:display|sans)/.test(className);
   return (
-    <Text {...props} className={`${fonts[weight]} ${hasColor ? "" : "text-ink"} ${className}`} />
+    <Text
+      {...props}
+      className={`${hasFont ? "" : fonts[weight]} ${hasColor ? "" : "text-ink"} ${className}`}
+    />
   );
 }
 
@@ -75,12 +83,12 @@ export function PrimaryButton({
       disabled={disabled || loading}
       accessibilityRole="button"
       accessibilityState={{ disabled: disabled || loading, busy: loading }}
-      className={`min-h-14 flex-row items-center justify-center rounded-full px-6 py-4 ${disabled && !loading ? "bg-elevated" : "bg-ink active:bg-white/80"}`}
+      className={`min-h-14 flex-row items-center justify-center rounded-full px-6 py-4 ${disabled && !loading ? "bg-elevated" : "bg-brand active:bg-brand-deep"}`}
     >
       {loading ? (
-        <ActivityIndicator color={C.bg} />
+        <ActivityIndicator color={C.brandInk} />
       ) : (
-        <Txt weight="semibold" className={`text-sm ${disabled ? "text-muted" : "text-bg"}`}>
+        <Txt weight="bold" className={`text-sm ${disabled ? "text-muted" : "text-brand-ink"}`}>
           {title}
         </Txt>
       )}
@@ -99,7 +107,10 @@ export function SectionHeading({
 }) {
   return (
     <View className="mb-4 flex-row items-center justify-between gap-4">
-      <Txt accessibilityRole="header" weight="medium" className="flex-1 text-xl tracking-[-0.5px]">
+      <Txt
+        accessibilityRole="header"
+        className="flex-1 font-display-heavy text-2xl uppercase tracking-[0.2px]"
+      >
         {title}
       </Txt>
       {action && (
@@ -134,14 +145,13 @@ export function PageHeading({
       <View className="flex-row items-center justify-between gap-4">
         <View className="min-w-0 flex-1">
           {eyebrow && (
-            <Txt weight="medium" className="mb-1 text-[10px] text-muted">
+            <Txt weight="bold" className="mb-1 text-[10px] uppercase tracking-[2px] text-brand">
               {eyebrow}
             </Txt>
           )}
           <Txt
             accessibilityRole="header"
-            weight="medium"
-            className="text-[34px] leading-[48px] tracking-[-1.5px]"
+            className="font-display-italic text-[40px] uppercase leading-[44px] tracking-[-0.5px]"
           >
             {title}
           </Txt>

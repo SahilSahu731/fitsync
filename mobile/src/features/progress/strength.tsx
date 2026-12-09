@@ -106,7 +106,7 @@ export function StrengthSection({
             backgroundColor: "#FFFFFF08",
             padding: 13,
             color: C.ink,
-            fontFamily: "Poppins_400Regular",
+            fontFamily: "GoogleSans_400Regular",
           }}
         />
         <ScrollView horizontal showsHorizontalScrollIndicator={false} className="my-4">

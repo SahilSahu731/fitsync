@@ -170,7 +170,7 @@ function Field({
         autoCorrect={false}
         maxLength={numberInput ? 12 : 200}
         placeholderTextColor={PRO.muted}
-        className="min-h-14 rounded-2xl bg-white/5 px-4 font-poppins-medium text-base text-ink"
+        className="min-h-14 rounded-2xl bg-white/5 px-4 font-sans-medium text-base text-ink"
       />
     </View>
   );

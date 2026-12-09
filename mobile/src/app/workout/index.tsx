@@ -742,7 +742,7 @@ function WorkoutNotes({
         placeholder="Energy, sleep, goals, technique reminders…"
         placeholderTextColor={C.muted}
         keyboardAppearance="dark"
-        className="font-poppins-regular min-h-[60px] rounded-2xl bg-bg p-1 text-ink"
+        className="font-sans min-h-[60px] rounded-2xl bg-bg p-1 text-ink"
       />
       {!!error && <Txt className="mt-3 text-red-300">{error}</Txt>}
       <Pressable

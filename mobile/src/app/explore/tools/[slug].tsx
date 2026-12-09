@@ -44,7 +44,7 @@ function NumberField({
         accessibilityLabel={label}
         placeholder="0"
         placeholderTextColor={C.muted}
-        className="font-poppins-regular h-14 rounded-xl bg-panel px-4 text-lg text-ink"
+        className="font-sans h-14 rounded-xl bg-panel px-4 text-lg text-ink"
       />
     </View>
   );

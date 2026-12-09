@@ -349,7 +349,7 @@ function CustomLibrary({ ownerId }: { ownerId: string }) {
               maxLength={120}
               placeholder="Search movement, muscle, equipment"
               placeholderTextColor="#666666"
-              className="min-h-14 min-w-0 flex-1 font-poppins-regular text-xs text-white"
+              className="min-h-14 min-w-0 flex-1 font-sans text-xs text-white"
             />
             {!!search && (
               <Pressable

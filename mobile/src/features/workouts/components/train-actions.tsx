@@ -86,7 +86,7 @@ export function RenameRoutine({
             onChangeText={setValue}
             maxLength={120}
             editable={!busy}
-            className="font-poppins-regular rounded-xl bg-elevated p-4 text-ink"
+            className="font-sans rounded-xl bg-elevated p-4 text-ink"
             returnKeyType="done"
           />
           {!!error && (

@@ -7,7 +7,7 @@ export const HEALTH = {
   water: {
     title: "Water",
     subtitle: "A little hydration, throughout your day.",
-    color: "#80CBFF",
+    color: "#5CB8FF",
     icon: "water-outline",
     unit: "L",
     metric: "water",
@@ -15,7 +15,7 @@ export const HEALTH = {
   steps: {
     title: "Steps",
     subtitle: "Every little bit of movement adds up.",
-    color: "#FFB184",
+    color: "#FF7A59",
     icon: "shoe-print",
     unit: "steps",
     metric: "steps",
@@ -23,7 +23,7 @@ export const HEALTH = {
   workouts: {
     title: "Workouts",
     subtitle: "Your time, effort and consistency.",
-    color: "#C1A9FF",
+    color: "#8C9BFF",
     icon: "dumbbell",
     unit: "sessions",
     metric: null,
@@ -39,7 +39,7 @@ export const HEALTH = {
   weight: {
     title: "Body weight",
     subtitle: "Follow the bigger picture, one check-in at a time.",
-    color: "#B6D5E5",
+    color: "#FFC83D",
     icon: "scale-bathroom",
     unit: "kg",
     metric: "weight",

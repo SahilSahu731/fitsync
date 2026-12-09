@@ -75,7 +75,7 @@ export function Field({
         placeholderTextColor={PRO.muted}
         multiline={multiline}
         maxLength={multiline ? 2000 : 200}
-        className={`rounded-2xl border border-white/10 bg-white/5 px-4 py-3 font-poppins-regular text-sm text-white ${multiline ? "min-h-24" : "min-h-12"}`}
+        className={`rounded-2xl border border-white/10 bg-white/5 px-4 py-3 font-sans text-sm text-white ${multiline ? "min-h-24" : "min-h-12"}`}
       />
     </View>
   );

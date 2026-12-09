@@ -228,7 +228,7 @@ export function NumberEntry({
           underlineColorAndroid="transparent"
           selectTextOnFocus
           editable={!disabled}
-          className={`min-w-0 flex-1 text-center font-poppins-semibold text-ink ${compact ? "h-12 px-1 text-base" : "h-14 px-2 text-xl"}`}
+          className={`min-w-0 flex-1 text-center font-sans-semibold text-ink ${compact ? "h-12 px-1 text-base" : "h-14 px-2 text-xl"}`}
         />
         {showStepper && (
           <View className={`bg-panel ${compact ? "h-12 w-8" : "h-14 w-12"}`}>

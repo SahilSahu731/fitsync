@@ -1,15 +1,24 @@
 import React from "react";
 import { View } from "react-native";
-import { OptionCard } from "./option-card";
+import { C } from "@/src/constants/theme";
+import { OptionCard, OptionTile } from "./option-card";
 import { GOALS, EXPERIENCE, EQUIPMENT, type StepProps } from "./config";
+
+const GOAL_ACCENTS: Record<(typeof GOALS)[number]["value"], string> = {
+  muscle: C.brand,
+  strength: C.amber,
+  fat_loss: C.coral,
+  fitness: C.teal,
+};
 
 export function GoalStep({ draft, update }: StepProps) {
   return (
-    <View accessibilityRole="radiogroup">
+    <View accessibilityRole="radiogroup" className="flex-row flex-wrap justify-between">
       {GOALS.map((option) => (
-        <OptionCard
+        <OptionTile
           key={option.value}
           {...option}
+          accent={GOAL_ACCENTS[option.value]}
           selected={draft.goal === option.value}
           onPress={() => update({ goal: option.value })}
         />
@@ -20,10 +29,11 @@ export function GoalStep({ draft, update }: StepProps) {
 export function ExperienceStep({ draft, update }: StepProps) {
   return (
     <View accessibilityRole="radiogroup">
-      {EXPERIENCE.map((option) => (
+      {EXPERIENCE.map((option, index) => (
         <OptionCard
           key={option.value}
           {...option}
+          level={index + 1}
           selected={draft.experience === option.value}
           onPress={() => update({ experience: option.value })}
         />

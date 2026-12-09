@@ -142,7 +142,7 @@ function Field({
         selectionColor="#FFFFFF"
         underlineColorAndroid="transparent"
         textAlignVertical={multiline ? "top" : "center"}
-        className={`rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-4 font-poppins-regular text-sm text-white ${multiline ? "min-h-28" : "min-h-14"}`}
+        className={`rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-4 font-sans text-sm text-white ${multiline ? "min-h-28" : "min-h-14"}`}
       />
     </View>
   );
@@ -404,7 +404,7 @@ export function CustomExerciseEditor({
             onChangeText={setQuery}
             placeholder="Search choices…"
             placeholderTextColor="#666666"
-            className="min-h-14 rounded-full border border-white/10 px-4 font-poppins-regular text-sm text-white"
+            className="min-h-14 rounded-full border border-white/10 px-4 font-sans text-sm text-white"
           />
           {multiple && (
             <Txt className="text-[10px] text-muted">

@@ -40,7 +40,7 @@ export function MetricPicker({ value, onChange, min, max, step, unit, decimals =
           returnKeyType="done"
           maxLength={6}
           selectTextOnFocus
-          className="font-poppins-semibold text-ink text-[68px] min-w-[140px] text-center p-[0px]"
+          className="font-sans-semibold text-ink text-[68px] min-w-[140px] text-center p-[0px]"
         />
         <Txt className="text-muted text-[22px]">{unit}</Txt>
       </View>

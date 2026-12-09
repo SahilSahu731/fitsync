@@ -449,7 +449,7 @@ export const SetRow = React.memo(function SetRow({
             placeholder="3-1-X-0"
             placeholderTextColor={C.muted}
             accessibilityLabel="Set tempo"
-            className="font-poppins-regular rounded-xl bg-bg p-4 text-ink"
+            className="font-sans rounded-xl bg-bg p-4 text-ink"
           />
           <Txt className="mt-2 text-[10px] leading-4 text-muted">
             Each number is seconds; X means an intended explosive movement. Log rest-pause mini-sets
@@ -462,7 +462,7 @@ export const SetRow = React.memo(function SetRow({
             placeholderTextColor={C.muted}
             value={notes}
             onChangeText={setNotes}
-            className="font-poppins-regular min-h-[90px] rounded-xl bg-bg p-4 text-ink"
+            className="font-sans min-h-[90px] rounded-xl bg-bg p-4 text-ink"
           />
           <View className="mt-5 flex-row gap-3">
             <View className="flex-1">
@@ -473,7 +473,7 @@ export const SetRow = React.memo(function SetRow({
                 onChangeText={setRpe}
                 placeholder="—"
                 placeholderTextColor={C.muted}
-                className="font-poppins-regular rounded-xl bg-bg p-4 text-ink"
+                className="font-sans rounded-xl bg-bg p-4 text-ink"
               />
             </View>
             <View className="flex-1">
@@ -484,7 +484,7 @@ export const SetRow = React.memo(function SetRow({
                 onChangeText={setRir}
                 placeholder="—"
                 placeholderTextColor={C.muted}
-                className="font-poppins-regular rounded-xl bg-bg p-4 text-ink"
+                className="font-sans rounded-xl bg-bg p-4 text-ink"
               />
             </View>
           </View>

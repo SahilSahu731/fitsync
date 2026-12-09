@@ -87,7 +87,7 @@ function NumberField({
           placeholderTextColor="#555555"
           selectionColor="#FFFFFF"
           underlineColorAndroid="transparent"
-          className={`min-w-0 flex-1 font-poppins-medium text-white ${large ? "min-h-20 text-[46px] tracking-[-2px]" : "min-h-14 text-base"}`}
+          className={`min-w-0 flex-1 font-sans-medium text-white ${large ? "min-h-20 text-[46px] tracking-[-2px]" : "min-h-14 text-base"}`}
           style={{ paddingVertical: large ? 4 : 12, fontVariant: ["tabular-nums"] }}
         />
         {suffix && (

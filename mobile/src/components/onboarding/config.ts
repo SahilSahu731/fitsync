@@ -16,13 +16,13 @@ export const DEFAULT_DRAFT: Draft = {
 export const STEPS = [
   {
     label: "Your goal",
-    title: "What brings you here?",
-    subtitle: "Pick what matters most to you right now.",
+    title: "What’s the mission?",
+    subtitle: "Pick the goal that matters most right now. Your plan is built around it.",
   },
   {
     label: "Experience",
-    title: "Find your starting point.",
-    subtitle: "Every level belongs here.",
+    title: "Where are you starting?",
+    subtitle: "Every level belongs here. We set the intensity to match.",
   },
   {
     label: "Height",
@@ -31,28 +31,28 @@ export const STEPS = [
   },
   {
     label: "Weight",
-    title: "How much you weigh?.",
+    title: "What do you weigh?",
     subtitle: "Add your current weight. No judgment.",
   },
   {
     label: "Your routine",
-    title: "Make room for you.",
-    subtitle: "A routine that fits your life is easier to keep.",
+    title: "How often can you train?",
+    subtitle: "A routine that fits your life is the one you keep.",
   },
   {
     label: "Your space",
-    title: "Where will you train?",
+    title: "Where do you lift?",
     subtitle: "Choose the equipment you usually have.",
   },
   {
     label: "About you",
-    title: "A little more about you.",
+    title: "A bit more about you.",
     subtitle: "These details are optional. Skip if you prefer.",
   },
   {
-    label: "Ready when you are",
-    title: "Looks like a good start.",
-    subtitle: "Tap any detail to make a change.",
+    label: "Your plan",
+    title: "Locked in. Let’s go.",
+    subtitle: "Here’s your athlete card. Tap any detail to change it.",
   },
 ] as const;
 export const GOALS = [

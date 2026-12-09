@@ -51,7 +51,7 @@ function WeekBar({
     <View className="items-center gap-2">
       <View className="justify-end" style={{ height: BAR_MAX }}>
         <Animated.View
-          className={`w-[18px] rounded-full ${trained ? "bg-ink" : "bg-white/15"}`}
+          className={`w-[18px] rounded-full ${trained ? "bg-brand" : "bg-white/15"}`}
           style={barStyle}
         />
       </View>
@@ -105,7 +105,7 @@ function DurationRing({
             fill="none"
           />
         </Svg>
-        <Txt weight="semibold" className={`text-[24px] ${selected ? "text-ink" : "text-muted"}`}>
+        <Txt className={`font-display-black text-[28px] ${selected ? "text-ink" : "text-muted"}`}>
           {minutes}
         </Txt>
       </View>
@@ -154,12 +154,11 @@ export function RoutineStep({ draft, update }: StepProps) {
                   update({ trainingDays: value });
                 }}
                 className={`h-[60px] w-[42px] items-center justify-center rounded-full active:scale-95 ${
-                  selected ? "bg-ink" : "bg-white/[0.07]"
+                  selected ? "bg-brand" : "bg-white/[0.07]"
                 }`}
               >
                 <Txt
-                  weight="semibold"
-                  className={`text-[17px] ${selected ? "text-bg" : "text-muted"}`}
+                  className={`font-display-black text-[22px] ${selected ? "text-brand-ink" : "text-muted"}`}
                 >
                   {value}
                 </Txt>
@@ -198,7 +197,7 @@ export function RoutineStep({ draft, update }: StepProps) {
       <View accessibilityLiveRegion="polite">
         <View className="flex-row items-end justify-between">
           <View className="min-w-0 flex-1 pr-4">
-            <Txt weight="semibold" className="text-[52px] leading-[56px] tracking-tight text-ink">
+            <Txt className="font-display-black text-[64px] uppercase leading-[64px] text-brand">
               {total}
             </Txt>
             <Txt className="text-[15px] text-muted">minutes a week</Txt>

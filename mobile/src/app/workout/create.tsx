@@ -269,7 +269,7 @@ function RoutineBuilder({ ownerId }: { ownerId: string }) {
                 returnKeyType="next"
                 onSubmitEditing={() => notesInput.current?.focus()}
                 keyboardAppearance="dark"
-                className="min-h-14 font-poppins-semibold text-[24px] leading-9 tracking-[-0.8px] text-ink"
+                className="min-h-14 font-sans-semibold text-[24px] leading-9 tracking-[-0.8px] text-ink"
               />
               <View className="mt-2 overflow-hidden rounded-3xl border border-white/10 p-4">
                 <WorkoutGlassSurface />
@@ -309,7 +309,7 @@ function RoutineBuilder({ ownerId }: { ownerId: string }) {
                     placeholderTextColor={C.muted}
                     keyboardAppearance="dark"
                     textAlignVertical="top"
-                    className="min-h-11 flex-1 font-poppins-regular py-2.5 text-xs leading-5 text-ink"
+                    className="min-h-11 flex-1 font-sans py-2.5 text-xs leading-5 text-ink"
                   />
                 </View>
               </View>
@@ -559,7 +559,7 @@ function RoutineDetails({
         placeholder="Technique cues or setup notes"
         placeholderTextColor={C.muted}
         accessibilityLabel="Exercise notes"
-        className="font-poppins-regular mt-5 min-h-24 rounded-xl bg-bg p-4 text-sm leading-6 text-ink"
+        className="font-sans mt-5 min-h-24 rounded-xl bg-bg p-4 text-sm leading-6 text-ink"
       />
       <Txt className="mb-2 mt-5 text-xs text-muted">Superset group (optional)</Txt>
       <TextInput

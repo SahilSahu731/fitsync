@@ -119,7 +119,7 @@ export function GoalValueDialog({
                   maxLength={12}
                   placeholder="Enter your target"
                   placeholderTextColor={C.muted}
-                  className="min-h-14 rounded-2xl bg-elevated px-4 font-poppins-medium text-2xl text-ink"
+                  className="min-h-14 rounded-2xl bg-elevated px-4 font-sans-medium text-2xl text-ink"
                   style={{ paddingVertical: 14, lineHeight: 34, textAlignVertical: "center" }}
                 />
                 {!!error && (

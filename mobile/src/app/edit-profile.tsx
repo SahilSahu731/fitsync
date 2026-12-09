@@ -198,9 +198,9 @@ function InputField({
           keyboardType={keyboardType}
           multiline={multiline}
           maxLength={maxLength}
-          className="font-poppins-regular flex-1 text-base text-ink"
+          className="font-sans flex-1 text-base text-ink"
           style={{
-            fontFamily: "Poppins_500Medium",
+            fontFamily: "GoogleSans_500Medium",
             textAlignVertical: multiline ? "top" : "center",
           }}
         />

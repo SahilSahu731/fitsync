@@ -888,7 +888,7 @@ function TrainAccountScreen() {
                       onChangeText={setRoutineSearch}
                       placeholder="Search routines"
                       placeholderTextColor={C.muted}
-                      className="min-h-12 flex-1 font-poppins-regular text-ink"
+                      className="min-h-12 flex-1 font-sans text-ink"
                     />
                     {!!routineSearch && (
                       <Pressable

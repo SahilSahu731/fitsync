@@ -153,9 +153,9 @@ export default function DeleteAccountScreen() {
           autoCorrect={false}
           placeholder="DELETE"
           placeholderTextColor={C.muted}
-          className="font-poppins-regular h-14 rounded-2xl bg-panel px-4 text-base text-ink"
+          className="font-sans h-14 rounded-2xl bg-panel px-4 text-base text-ink"
           style={{
-            fontFamily: "Poppins_700Bold",
+            fontFamily: "GoogleSans_700Bold",
           }}
         />
 

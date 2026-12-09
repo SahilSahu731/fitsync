@@ -483,7 +483,7 @@ export function HeightPicker({
                 returnKeyType="done"
                 selectTextOnFocus
                 maxLength={3}
-                className="min-w-[96px] p-0 font-poppins-semibold text-[48px] leading-[58px] text-white"
+                className="min-w-[96px] p-0 font-display-black text-[60px] leading-[64px] text-white"
               />
               <Txt weight="medium" className="pb-3 text-lg text-ink">
                 cm

@@ -267,7 +267,8 @@ test("large cumulative totals use compact axis ticks and retain the complete sel
     points: [{ date: "2026-11-01", value: 123456 }],
     unit: "kg volume",
   });
-  assert.match(text(tree), /123,456 kg volume in this range/);
+  // The chart formats in the device locale (e.g. 1,23,456 in India), so expect the same.
+  assert.ok(text(tree).includes(`${(123456).toLocaleString()} kg volume in this range`));
   const ticks = nodes(tree)
     .filter((node) => node.type === "Text")
     .map(text);

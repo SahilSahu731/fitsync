@@ -97,12 +97,18 @@ export function SlideToEnter({ label, busyLabel, busy = false, onComplete }: Pro
             max.value = Math.max(e.nativeEvent.layout.width - THUMB - PAD * 2, 0);
           }}
           style={{ height: HEIGHT }}
-          className="w-full justify-center overflow-hidden rounded-2xl border border-white/15 bg-black"
+          className="w-full justify-center overflow-hidden rounded-full border border-brand/40 bg-panel"
         >
           <Animated.View
             pointerEvents="none"
             style={[
-              { position: "absolute", left: 0, top: 0, bottom: 0, backgroundColor: "rgba(255,255,255,0.14)" },
+              {
+                position: "absolute",
+                left: 0,
+                top: 0,
+                bottom: 0,
+                backgroundColor: "rgba(197,244,96,0.22)",
+              },
               fillStyle,
             ]}
           />
@@ -112,14 +118,24 @@ export function SlideToEnter({ label, busyLabel, busy = false, onComplete }: Pro
             style={[{ paddingLeft: THUMB + PAD }, labelStyle]}
             className="flex-row items-center justify-center gap-2"
           >
-            <Txt weight="semibold" className="text-[15px]">
+            <Txt className="font-display-heavy text-[19px] uppercase tracking-[0.6px] text-ink">
               {busy ? busyLabel : label}
             </Txt>
             {!busy && (
               <View className="flex-row">
-                <MaterialCommunityIcons name="chevron-right" size={18} color="#FFFFFF" style={{ opacity: 0.35, marginRight: -9 }} />
-                <MaterialCommunityIcons name="chevron-right" size={18} color="#FFFFFF" style={{ opacity: 0.6, marginRight: -9 }} />
-                <MaterialCommunityIcons name="chevron-right" size={18} color="#FFFFFF" />
+                <MaterialCommunityIcons
+                  name="chevron-right"
+                  size={18}
+                  color="#C5F460"
+                  style={{ opacity: 0.35, marginRight: -9 }}
+                />
+                <MaterialCommunityIcons
+                  name="chevron-right"
+                  size={18}
+                  color="#C5F460"
+                  style={{ opacity: 0.6, marginRight: -9 }}
+                />
+                <MaterialCommunityIcons name="chevron-right" size={18} color="#C5F460" />
               </View>
             )}
           </Animated.View>
@@ -133,8 +149,8 @@ export function SlideToEnter({ label, busyLabel, busy = false, onComplete }: Pro
                 top: PAD,
                 width: THUMB,
                 height: THUMB,
-                borderRadius: 12,
-                backgroundColor: "#FFFFFF",
+                borderRadius: THUMB / 2,
+                backgroundColor: "#C5F460",
                 alignItems: "center",
                 justifyContent: "center",
               },
@@ -142,10 +158,10 @@ export function SlideToEnter({ label, busyLabel, busy = false, onComplete }: Pro
             ]}
           >
             <Animated.View style={[{ position: "absolute" }, arrowStyle]}>
-              <MaterialCommunityIcons name="arrow-right" size={24} color="#000000" />
+              <MaterialCommunityIcons name="arrow-right" size={24} color="#0B1400" />
             </Animated.View>
             <Animated.View style={[{ position: "absolute" }, checkStyle]}>
-              <MaterialCommunityIcons name="check" size={24} color="#000000" />
+              <MaterialCommunityIcons name="check-bold" size={24} color="#0B1400" />
             </Animated.View>
           </Animated.View>
         </View>

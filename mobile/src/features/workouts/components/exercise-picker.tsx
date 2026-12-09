@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
-  FlatList,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -9,6 +8,7 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { FlashList } from "@shopify/flash-list";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { router, useFocusEffect } from "expo-router";
 import { Txt } from "@/src/components/ui";
@@ -100,7 +100,7 @@ function OwnedExercisePicker({
           placeholder="Name, muscle or equipment"
           placeholderTextColor={C.muted}
           accessibilityLabel="Search exercises"
-          className="font-poppins-regular h-14 flex-1 px-3 text-ink"
+          className="font-sans h-14 flex-1 px-3 text-ink"
         />
         {!!query && (
           <Pressable accessibilityLabel="Clear search" onPress={() => setQuery("")} className="p-2">
@@ -272,12 +272,12 @@ function PickerResults({
     };
   }, [next, query]);
   return (
-    <FlatList
+    <FlashList
       data={items}
       keyExtractor={(item) => item.id}
+      // Rows show selection state, so they must refresh when it changes.
+      extraData={{ selected, existingIds, disabled, limit }}
       keyboardShouldPersistTaps="handled"
-      initialNumToRender={15}
-      windowSize={5}
       contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 20 }}
       onScrollBeginDrag={() => {
         scrolled.current = true;

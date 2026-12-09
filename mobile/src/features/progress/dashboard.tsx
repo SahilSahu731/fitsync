@@ -535,7 +535,7 @@ export function ProgressDashboard() {
                   flex: 1,
                   minWidth: 0,
                   color: C.ink,
-                  fontFamily: "Poppins_400Regular",
+                  fontFamily: "GoogleSans_400Regular",
                   fontSize: 14,
                   minHeight: 56,
                   paddingVertical: 12,
@@ -701,7 +701,7 @@ export function ProgressDashboard() {
                 }}
                 placeholder="Search your check-ins…"
                 placeholderTextColor={C.muted}
-                style={{ flex: 1, color: C.ink, fontFamily: "Poppins_400Regular", height: "100%" }}
+                style={{ flex: 1, color: C.ink, fontFamily: "GoogleSans_400Regular", height: "100%" }}
               />
             </View>
             {!history.length && (
